@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poise Salon · Live booking test</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Call Ava, Poise Salon's AI receptionist. Tap the button and book like a client would.">
+<meta property="og:title" content="Call Ava, Poise Salon's AI receptionist">
+<meta property="og:description" content="Tap once and talk to Ava. She knows Poise's stylists, services and hours, and never misses a call.">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0d0c; --bg2:#171412; --ink:#ede6df; --muted:#a79d94; --line:#2b2623;
+    --sage:#b9c8bb; --cream:#ede6df; --dark:#0f0d0c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 16px 56px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+  .logo{font-family:"Playfair Display",Georgia,serif;letter-spacing:.32em;font-size:20px}
+  .tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(38px,11vw,54px);line-height:1.04;margin:0 0 14px}
+  h1 em{color:var(--sage)}
+  .lede{color:var(--muted);margin:0 0 30px;font-size:16px}
+  .call{background:var(--bg2);border:1px solid var(--line);padding:30px 20px 24px;text-align:center}
+  .salon{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+  .orb{width:128px;height:128px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 35% 30%,#f6f1ea,#c9d5cb 45%,#6f7f72 100%);box-shadow:0 0 0 0 rgba(185,200,187,.45)}
+  .orb.listening{animation:pulse 1.8s ease-out infinite}
+  .orb.speaking{animation:pulse .9s ease-out infinite;transform:scale(1.04)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(185,200,187,.5)}100%{box-shadow:0 0 0 28px rgba(185,200,187,0)}}
+  button.talk{appearance:none;border:0;background:var(--cream);color:var(--dark);font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:21px 24px;width:100%;max-width:340px;cursor:pointer;min-height:60px}
+  button.talk.end{background:transparent;color:var(--cream);border:1px solid var(--cream)}
+  button.talk:disabled{opacity:.6;cursor:default}
+  .status{min-height:24px;margin:16px 0 0;font-size:14px;color:var(--muted)}
+  .tries{margin:26px 0 0;padding:0;list-style:none}
+  .tries li{border:1px solid var(--line);padding:12px 14px;margin:0 0 8px;font-size:14px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:16px}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:28px;margin:48px 0 14px}
+  .what{margin:0;padding:0;list-style:none}
+  .what li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .what li:last-child{border-bottom:0}
+  .what b{font-weight:600}
+  .knows{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .knows li{border:1px solid var(--line);padding:7px 12px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .fine{color:var(--muted);font-size:12px;margin-top:40px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <span class="logo">POISE</span>
+    <span class="tag">Live booking test</span>
+  </div>
+
+  <p class="eyebrow" style="color:#e8a7a0">Live: books real appointments on Poise's calendar</p>
+  <h1>Every call, <em>answered.</em></h1>
+  <p class="lede">Ava checks the live calendar while you talk and books the time on the call. Use your own email, then cancel from the confirmation email's link.</p>
+
+  <section class="call" aria-live="polite">
+    <p class="salon">Poise Salon · 971-468-1651</p>
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <button class="talk" id="talk" type="button">Call Ava</button>
+    <p class="status" id="status">Your phone will ask to use the microphone.</p>
+  </section>
+
+  <ul class="tries">
+    <li>"Can I get a full balayage with Emily this weekend?"</li>
+    <li>"How much is a root retouch?"</li>
+    <li>"I need an up-do for a wedding. Who should I see?"</li>
+  </ul>
+
+  <h2>What Ava does for Poise</h2>
+  <ul class="what">
+    <li><b>Answers every call,</b> 9 to 8, seven days, even when every chair is busy.</li>
+    <li><b>Knows the menu:</b> services, starting prices, times and the free consultation.</li>
+    <li><b>Books the right stylist</b> straight onto Emily, Amanda, Danielle or Wendy's calendar.</li>
+    <li><b>Takes a message</b> for anything she can't answer, and the missed-call text still goes out.</li>
+  </ul>
+
+  <h2>What she already knows</h2>
+  <ul class="knows">
+    <li>4 stylists</li><li>26 services</li><li>Starting prices</li><li>Open 7 days, 9 to 8</li>
+    <li>1500 NW 18th Ave #111</li><li>Free consults</li><li>poisepdx.com/book</li>
+  </ul>
+
+  <p class="fine">Test page for Jake. Bookings made here are real: they land on the stylist's calendar and email her. Calls run on ElevenLabs and may be recorded.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.35.0/dist/lib.iife.js"></script>
+<script>
+(function(){
+  var AGENT_ID = "agent_3501m8hxjb0he6prb5af1259kmd8";
+  var btn = document.getElementById("talk");
+  var statusEl = document.getElementById("status");
+  var orb = document.getElementById("orb");
+  var convo = null;
+  var busy = false;
+
+  function setStatus(t){ statusEl.textContent = t; }
+  function idle(msg){
+    convo = null; busy = false;
+    btn.disabled = false; btn.classList.remove("end");
+    btn.textContent = "Call Ava";
+    orb.className = "orb";
+    if (msg) setStatus(msg);
+  }
+
+  btn.addEventListener("click", async function(){
+    if (busy) return;
+    if (convo) {
+      busy = true; btn.disabled = true; setStatus("Ending the call...");
+      try { await convo.endSession(); } catch(e) {}
+      idle("Call ended. Tap to call again.");
+      return;
+    }
+    if (!window.ElevenLabsClient || !navigator.mediaDevices) {
+      setStatus("This browser can't make the call. Try Safari or Chrome on your phone.");
+      return;
+    }
+    busy = true; btn.disabled = true; setStatus("Connecting to Ava...");
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(function(t){ t.stop(); });
+    } catch (e) {
+      idle("Allow the microphone to talk to Ava, then tap again.");
+      return;
+    }
+    try {
+      convo = await ElevenLabsClient.Conversation.startSession({
+        agentId: AGENT_ID,
+        onConnect: function(){
+          busy = false; btn.disabled = false;
+          btn.classList.add("end"); btn.textContent = "End call";
+          orb.className = "orb listening"; setStatus("Ava is listening. Go ahead and talk.");
+        },
+        onDisconnect: function(){ idle("Call ended. Tap to call again."); },
+        onError: function(){ idle("Ava couldn't pick up just now. Tap to try again."); },
+        onModeChange: function(p){
+          if (!convo) return;
+          if (p && p.mode === "speaking") { orb.className = "orb speaking"; setStatus("Ava is talking..."); }
+          else { orb.className = "orb listening"; setStatus("Ava is listening. Go ahead and talk."); }
+        }
+      });
+    } catch (e) {
+      idle("Ava couldn't pick up just now. Tap to try again.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
